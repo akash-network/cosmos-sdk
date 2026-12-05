@@ -290,7 +290,7 @@ func (k Keeper) GranteeGrants(ctx context.Context, req *authz.QueryGranteeGrants
 
 		authorizationAny, er := codectypes.NewAnyWithValue(auth1)
 		if er != nil {
-			return false, status.Errorf(codes.Internal, er.Error())
+			return false, status.Error(codes.Internal, er.Error())
 		}
 
 		if accumulate {
